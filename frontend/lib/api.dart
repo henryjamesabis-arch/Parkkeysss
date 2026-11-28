@@ -23,6 +23,7 @@ class Api {
 
   Map<String, String> get _headers => {
         'Content-Type': 'application/json',
+        'ngrok-skip-browser-warning': 'true', // lets the browser/web admin through ngrok's warning page
         if (token != null) 'Authorization': 'Bearer $token',
       };
 

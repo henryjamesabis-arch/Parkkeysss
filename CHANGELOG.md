@@ -1,5 +1,9 @@
 # Park Keys changelog
 
+## v7.3
+- API accepts the `ngrok-skip-browser-warning` header (CORS) and the app sends it, so a fixed ngrok link works for the web admin too.
+  - Changed: `server/lib/app.dart`, `frontend/lib/api.dart`
+
 ## v7.2
 **Added: Forgot password (Gmail code)**
 - After 2 wrong passwords the login screen shows "Forgot password?".

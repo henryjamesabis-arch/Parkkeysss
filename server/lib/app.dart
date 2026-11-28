@@ -791,5 +791,11 @@ Handler buildApp(Db db) {
         }
       };
 
-  return const Pipeline().addMiddleware(corsHeaders()).addMiddleware(errors()).addHandler(r.call);
+  return const Pipeline().addMiddleware(corsHeaders(headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS',
+        'Access-Control-Allow-Headers':
+            'accept, accept-encoding, authorization, content-type, dnt, origin, user-agent, ngrok-skip-browser-warning',
+        'Access-Control-Max-Age': '86400',
+      })).addMiddleware(errors()).addHandler(r.call);
 }
