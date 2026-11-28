@@ -36,6 +36,13 @@ jobs:
           sed -i 's#android:label="[^"]*"#android:label="Park Keys"#' "$MANIFEST"
           grep -n "INTERNET\|Cleartext\|label" "$MANIFEST"
 
+      - name: Make the app icon (from assets/icon/app_icon.png)
+        working-directory: frontend
+        run: |
+          flutter pub get
+          dart pub add --dev flutter_launcher_icons
+          dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
+
       - name: Build APK
         working-directory: frontend
         env:
